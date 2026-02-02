@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Arial Rounded MT Bold','Comic Sans MS',cursive,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(45deg,#ff9a9e,#fad0c4,#a1c4fd);
+    background-size:400% 400%;
+    animation:bg 15s ease infinite;
+    overflow:hidden;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+.container{
+    background:#fff;
+    border-radius:30px;
+    padding:35px;
+    text-align:center;
+    border:8px solid #ff5a8a;
+    max-width:700px;
+    width:100%;
+    position:relative;
+    z-index:5;
+}
+
+h1{
+    color:#ff4081;
+    font-size:2.5rem;
+}
+
+.cat{
+    font-size:140px;
+    margin:20px 0;
+    animation:wiggle 2s infinite alternate;
+}
+
+@keyframes wiggle{
+    from{transform:rotate(-5deg)}
+    to{transform:rotate(5deg)}
+}
+
+.buttons{
+    position:relative;
+    height:140px;
+    margin-top:30px;
+}
+
+button{
+    padding:18px 55px;
+    font-size:1.8rem;
+    border-radius:50px;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+    position:absolute;
+}
+
+#yes{
+    left:10%;
+    background:#ff4081;
+    color:#fff;
+}
+
+#no{
+    right:10%;
+    background:#999;
+    color:#fff;
+}
+
+#plea{
+    margin-top:20px;
+    font-size:1.6rem;
+    color:#ff4081;
+    opacity:0;
+    transition:.3s;
+}
+
+#plea.show{opacity:1}
+
+#message{
+    display:none;
+    margin-top:30px;
+    padding:25px;
+    border:5px dashed #ff4081;
+    border-radius:20px;
+    background:#fff0f7;
+}
+
+/* floating hearts */
+.heart{
+    position:fixed;
+    font-size:2rem;
+    animation:float 15s linear forwards;
+    pointer-events:none;
+}
+
+@keyframes float{
+    from{opacity:0}
+    10%{opacity:.8}
+    to{
+        transform:translate(var(--x),var(--y)) rotate(720deg);
+        opacity:0;
+    }
+}
+
+/* confetti */
+.confetti{
+    position:fixed;
+    width:10px;
+    height:14px;
+    top:50%;
+    left:50%;
+    animation:confetti 2s ease-out forwards;
+}
+
+@keyframes confetti{
+    to{
+        transform:translate(var(--x),var(--y)) rotate(720deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will You Be My Valentine? 💖</h1>
+    <div class="cat" id="cat">😻</div>
+
+    <div class="buttons" id="btnWrap">
+        <button id="yes">YES 💕</button>
+        <button id="no">NO 😿</button>
+    </div>
+
+    <div id="plea">Pls 😭💔</div>
+
+    <div id="message">
+        <h2>💖 YAYYYY 💖</h2>
+        <p>I knew you’d say YES
+            i cant wait to meet youuu baba 😻</p>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+const plea=document.getElementById("plea");
+const msg=document.getElementById("message");
+const wrap=document.getElementById("btnWrap");
+const cat=document.getElementById("cat");
+
+/* NO button dodge */
+function moveNo(){
+    plea.classList.add("show");
+    const x=Math.random()*200;
+    const y=Math.random()*80;
+    no.style.left=x+"px";
+    no.style.top=y+"px";
+    cat.textContent="😿";
+    setTimeout(()=>cat.textContent="😻",700);
+}
+
+no.addEventListener("mouseover",moveNo);
+no.addEventListener("click",moveNo);
+
+/* floating hearts */
+function spawnHeart(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"%";
+    h.style.top="100%";
+    h.style.setProperty("--x",(Math.random()-0.5)*400+"px");
+    h.style.setProperty("--y",-window.innerHeight+"px");
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),15000);
+}
+
+setInterval(spawnHeart,1200);
+
+/* confetti explosion */
+function confetti(){
+    const colors=["#ff4081","#ffd166","#06d6a0","#118ab2","#ef476f"];
+    for(let i=0;i<80;i++){
+        const c=document.createElement("div");
+        c.className="confetti";
+        c.style.background=colors[Math.floor(Math.random()*colors.length)];
+        c.style.setProperty("--x",(Math.random()-0.5)*500+"px");
+        c.style.setProperty("--y",(Math.random()-0.5)*500+"px");
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),2000);
+    }
+}
+
+/* YES */
+yes.addEventListener("click",()=>{
+    wrap.style.display="none";
+    plea.style.display="none";
+    msg.style.display="block";
+    cat.textContent="😻💖";
+    confetti();
+});
+
+});
+</script>
+
+</body>
+</html>
+SS
